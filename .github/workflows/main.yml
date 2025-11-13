@@ -1,4 +1,4 @@
-name: CI
+name: SafeWalk Platform
 
 on:
   pull_request:
@@ -28,6 +28,24 @@ jobs:
           dotnet-version: '9.0.x'
           configuration: 'Release'
           solution-path: 'SafeWalk.Platform/SafeWalk.Platform.sln'
+
+  test-backend:
+      name: Test SafeWalk.Platform
+      runs-on: ubuntu-latest
+      needs: build-platform
+      permissions:
+        contents: read
+      steps:
+        - name: Checkout code
+          uses: actions/checkout@v4
+
+        - name: Run XUnit Tests
+          uses: ./.github/workflows/actions/test-backend
+          with:
+            dotnet-version: '9.0.x'
+            configuration: 'Release'
+            solution-path: 'SafeWalk.Platform/SafeWalk.Platform.sln'
+            test-project-path: 'SafeWalk.Platform/SafeWalk.Core.Tests/SafeWalk.Core.Tests.csproj'
 
   check-pr-title:
     name: Check PR Title
