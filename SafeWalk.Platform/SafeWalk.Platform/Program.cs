@@ -1,6 +1,9 @@
+using AutoMapper;
 using Microsoft.OpenApi.Models;
 using DotNetEnv;
 using SafeWalk.Composition;
+using SafeWalk.Composition.Modules;
+using SafeWalk.Domain;
 using SafeWalk.Platform.Configuration;
 
 namespace SafeWalk.Platform;
@@ -37,8 +40,11 @@ public class Program
             });
         });
         
+        builder.Services.AddSingleton<IMapper>(sp => 
+            MappingConfig.RegisterMappings(EnvConfig.GetRequired("AUTOMAPPER_LICENSE_KEY"), sp));
+        
         // Register services
-        List<IServiceModule> serviceModules = new List<IServiceModule> {  };
+        List<IServiceModule> serviceModules = new List<IServiceModule> { new CoreModule() };
 
         foreach (var module in serviceModules)
         {
